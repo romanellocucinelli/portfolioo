@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahmatilla Qobilov — Front-end Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0b1524;
+    --navy-900:#0f1e30;
+    --navy-800:#162a41;
+    --navy-700:#1e3852;
+    --line:#2a405c;
+    --amber:#e6a13d;
+    --amber-soft:#f3c179;
+    --teal:#4fb3a5;
+    --text:#eaf1f6;
+    --text-muted:#93a8bd;
+    --text-faint:#5f7690;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-950);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--navy-900) 1px, transparent 1px),
+      linear-gradient(90deg, var(--navy-900) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.35;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  ::selection{background:var(--amber);color:var(--navy-950);}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,21,36,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:920px;margin:0 auto;
+  }
+  .mark{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;
+    letter-spacing:.01em;
+  }
+  .mark span{color:var(--amber);}
+  .nav-links{display:flex;gap:26px;list-style:none;}
+  .nav-links a{
+    font-size:14px;color:var(--text-muted);text-decoration:none;
+    transition:color .15s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .lang-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .lang-switch button{
+    background:transparent;border:none;color:var(--text-faint);
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+    padding:6px 10px;cursor:pointer;letter-spacing:.03em;
+    transition:background .15s,color .15s;
+  }
+  .lang-switch button.active{background:var(--amber);color:var(--navy-950);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* Hero */
+  .hero{padding:96px 0 76px;border-bottom:1px solid var(--line);}
+  .hero .kicker{
+    color:var(--amber);font-size:14px;font-weight:600;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero .kicker::before{
+    content:"";width:24px;height:1px;background:var(--amber);display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(36px,6vw,58px);
+    font-weight:600;line-height:1.08;letter-spacing:-.01em;
+    max-width:11ch;
+  }
+  .hero .role{
+    margin-top:20px;font-size:19px;color:var(--text-muted);max-width:52ch;
+  }
+  .hero-stats{
+    display:flex;gap:44px;margin-top:52px;flex-wrap:wrap;
+  }
+  .stat b{
+    display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--amber-soft);
+  }
+  .stat span{font-size:13px;color:var(--text-faint);}
+  .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;
+    border-radius:var(--radius);text-decoration:none;transition:transform .15s,background .15s;
+  }
+  .btn-primary{background:var(--amber);color:var(--navy-950);}
+  .btn-primary:hover{background:var(--amber-soft);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--text-faint);}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:40px;}
+  .section-head .tag{
+    font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;
+  }
+  .section-head h2{font-size:28px;font-weight:600;margin-top:8px;}
+
+  /* About */
+  .about-body{max-width:66ch;color:var(--text-muted);font-size:16px;}
+  .about-body p + p{margin-top:16px;}
+  .about-body strong{color:var(--text);font-weight:600;}
+
+  /* Experience */
+  .timeline{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:36px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:"";position:absolute;left:-33px;top:5px;width:9px;height:9px;
+    border-radius:50%;background:var(--navy-950);border:2px solid var(--amber);
+  }
+  .tl-item .period{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;}
+  .tl-item h3{font-size:18px;font-weight:600;margin-top:4px;}
+  .tl-item .org{font-size:14px;color:var(--teal);margin-top:2px;}
+  .tl-item ul{margin-top:12px;padding-left:18px;color:var(--text-muted);font-size:15px;}
+  .tl-item li + li{margin-top:6px;}
+
+  /* Skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;}
+  .skill-group .g-title{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;margin-bottom:14px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--text-muted);
+    border-radius:var(--radius);
+  }
+
+  /* Projects */
+  .project{
+    border:1px solid var(--line);padding:28px;border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--navy-900),transparent);
+  }
+  .project + .project{margin-top:20px;}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .project h3{font-size:20px;font-weight:600;}
+  .project .p-role{font-size:13px;color:var(--amber-soft);margin-top:4px;}
+  .project a.p-link{
+    font-size:13px;color:var(--teal);text-decoration:none;border-bottom:1px solid transparent;
+    white-space:nowrap;
+  }
+  .project a.p-link:hover{border-color:var(--teal);}
+  .project p.p-desc{margin-top:14px;color:var(--text-muted);font-size:15px;max-width:62ch;}
+  .project .chip-row{margin-top:16px;}
+
+  /* Growth */
+  .growth-list{display:flex;flex-direction:column;gap:14px;max-width:56ch;}
+  .growth-item{display:flex;gap:14px;align-items:baseline;color:var(--text-muted);font-size:15px;}
+  .growth-item::before{content:"→";color:var(--amber);flex-shrink:0;}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+  .contact-card{
+    border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);
+    text-decoration:none;display:flex;flex-direction:column;gap:4px;
+    transition:border-color .15s,background .15s;
+  }
+  .contact-card:hover{border-color:var(--amber);background:var(--navy-900);}
+  .contact-card .c-label{font-size:12px;color:var(--text-faint);}
+  .contact-card .c-value{font-size:15px;color:var(--text);font-weight:500;}
+
+  footer{padding:32px 0;text-align:center;color:var(--text-faint);font-size:13px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="mark">Rahmatilla<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav.about">Men haqimda</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Tajriba</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Ko'nikmalar</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Loyihalar</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Aloqa</a></li>
+    </ul>
+    <div class="lang-switch">
+      <button data-lang="uz" class="active">UZ</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="border-bottom:none;">
+    <p class="kicker" data-i18n="hero.kicker">Front-end Developer · Mentor</p>
+    <h1>Qobilov Rahmatilla</h1>
+    <p class="role" data-i18n="hero.role">Mars IT School'da front-end mentor va tutor. React, Next.js va Node.js bilan real loyihalar quraman.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>2025</b><span data-i18n="hero.stat1">dan dasturlashda</span></div>
+      <div class="stat"><b>1+</b><span data-i18n="hero.stat2">yil mentor tajribasi</span></div>
+      <div class="stat"><b>2</b><span data-i18n="hero.stat3">real ishlab chiqarilgan loyiha</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">Loyihalarni ko'rish</a>
+      <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Bog'lanish</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <p class="tag" data-i18n="about.tag">Men haqimda</p>
+      <h2 data-i18n="about.title">Qisqacha</h2>
+    </div>
+    <div class="about-body" data-i18n-html="about.body"></div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <p class="tag" data-i18n="experience.tag">Tajriba va ta'lim</p>
+      <h2 data-i18n="experience.title">Yo'l</h2>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <p class="tag" data-i18n="skills.tag">Texnik ko'nikmalar</p>
+      <h2 data-i18n="skills.title">Nima bilan ishlayman</h2>
+    </div>
+    <div class="skill-grid" id="skillGrid"></div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <p class="tag" data-i18n="projects.tag">Real loyihalar</p>
+      <h2 data-i18n="projects.title">Ishlab chiqilgan loyihalar</h2>
+    </div>
+    <div id="projectList"></div>
+  </section>
+
+  <section id="growth">
+    <div class="section-head">
+      <p class="tag" data-i18n="growth.tag">Rivojlanish yo'nalishi</p>
+      <h2 data-i18n="growth.title">Hozir nima ustida ishlayapman</h2>
+    </div>
+    <div class="growth-list" id="growthList"></div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="section-head">
+      <p class="tag" data-i18n="contact.tag">Aloqa</p>
+      <h2 data-i18n="contact.title">Bog'lanish</h2>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:rahmatillaqobilov90@gmail.com">
+        <span class="c-label">Email</span>
+        <span class="c-value">rahmatillaqobilov90@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+998998169087">
+        <span class="c-label" data-i18n="contact.phone">Telefon</span>
+        <span class="c-value">+998 99 816 90 87</span>
+      </a>
+      <a class="contact-card" href="https://github.com/romanellocucinelli" target="_blank" rel="noopener">
+        <span class="c-label">GitHub</span>
+        <span class="c-value">romanellocucinelli</span>
+      </a>
+      <a class="contact-card" href="https://t.me/wwosssss" target="_blank" rel="noopener">
+        <span class="c-label">Telegram</span>
+        <span class="c-value">@wwosssss</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer data-i18n="footer.text">© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan.</footer>
+
+<script>
+const translations = {
+  uz: {
+    nav:{about:"Men haqimda",experience:"Tajriba",skills:"Ko'nikmalar",projects:"Loyihalar",contact:"Aloqa"},
+    hero:{
+      kicker:"Front-end Developer · Mentor",
+      role:"Mars IT School'da front-end mentor va tutor. React, Next.js va Node.js bilan real loyihalar quraman.",
+      stat1:"dan dasturlashda", stat2:"yil mentor tajribasi", stat3:"real ishlab chiqarilgan loyiha",
+      cta1:"Loyihalarni ko'rish", cta2:"Bog'lanish"
+    },
+    about:{
+      tag:"Men haqimda", title:"Qisqacha",
+      body:`<p><strong>Qobilov Rahmatilla Alisher o'g'li</strong> — Toshkentlik front-end dasturchi. 2025-yildan dasturlash bilan shug'ullanaman va o'shandan beri <strong>Mars IT School</strong>da front-end mentor va tutor sifatida ishlayman.</p>
+      <p>Hozirda <strong>Aniq va ijtimoiy fanlar universiteti</strong>ning 1-kurs talabasiman. Kasbiy faoliyatim bilan bir qatorda moliya-bank ishi, ingliz va rus tillarini o'rganib, Marsga yangi o'quvchilar olib kelish va sifatni oshirish ustida ishlayapman.</p>
+      <p>Uzoq muddatli maqsadim — o'z IT kompaniyamni ochish va mustaqil biznes yuritish.</p>`
+    },
+    experience:{tag:"Tajriba va ta'lim", title:"Yo'l"},
+    skills:{tag:"Texnik ko'nikmalar", title:"Nima bilan ishlayman"},
+    projects:{tag:"Real loyihalar", title:"Ishlab chiqilgan loyihalar"},
+    growth:{tag:"Rivojlanish yo'nalishi", title:"Hozir nima ustida ishlayapman"},
+    contact:{tag:"Aloqa", title:"Bog'lanish", phone:"Telefon"},
+    footer:{text:"© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan."},
+    timeline:[
+      {period:"2025 — hozir", role:"Front-end Mentor, Tutor", org:"Mars IT School",
+       points:["O'quvchilarga HTML, CSS, JavaScript va React asoslarini o'rgataman","Real loyihalar ustida amaliy mentorlik qilaman","O'quvchi sonini va sifatini oshirish uchun yangi yo'nalishlar (moliya, tillar) o'rganmoqdaman"]},
+      {period:"2024 — hozir", role:"1-kurs talaba", org:"Aniq va ijtimoiy fanlar universiteti",
+       points:["Nazariy bilimni amaliy dasturlash bilan birga olib boraman"]}
+    ],
+    skillGroups:[
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue (asoslari)"]},
+      {title:"Backend", chips:["Node.js"]},
+      {title:"Boshqa", chips:["AI bilan ishlab chiqarish","Mentorlik","Figma-to-code"]}
+    ],
+    projects_list:[
+      {name:"JAC Forklift Uzbekistan", role:"Front-end dasturchi", link:"https://jacforklift.uz/",
+       desc:"JAC Forklift brendining O'zbekiston bozoriga rasmiy chiqishi uchun korporativ sayt. Kompaniya va mahsulotlarini taqdim etuvchi to'liq frontend qismini ishlab chiqdim.",
+       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+      {name:"Zuhr Star CRM", role:"Front-end dasturchi", link:null,
+       desc:"Zuhr Star o'quv markazi uchun CRM tizimi — o'quvchilar, guruhlar va davomatni boshqarish uchun interfeys qurdim.",
+       chips:["React","CRM","UI"]}
+    ],
+    growth_list:["Moliya va bank ishi asoslarini o'rganmoqdaman","Ingliz tilini o'rganmoqdaman","Rus tilini o'rganmoqdaman","Maqsad: Mars IT School uchun o'quvchi sonini va sifatini oshirish"]
+  },
+  ru: {
+    nav:{about:"Обо мне",experience:"Опыт",skills:"Навыки",projects:"Проекты",contact:"Контакты"},
+    hero:{
+      kicker:"Front-end разработчик · Наставник",
+      role:"Front-end ментор и тьютор в Mars IT School. Создаю реальные проекты на React, Next.js и Node.js.",
+      stat1:"в программировании", stat2:"год опыта менторства", stat3:"реализованных проекта",
+      cta1:"Смотреть проекты", cta2:"Связаться"
+    },
+    about:{
+      tag:"Обо мне", title:"Коротко",
+      body:`<p><strong>Кобилов Рахматилла Алишер угли</strong> — front-end разработчик из Ташкента. Программирую с 2025 года, с тех пор работаю front-end ментором и тьютором в <strong>Mars IT School</strong>.</p>
+      <p>Сейчас учусь на 1 курсе <strong>Университета точных и социальных наук</strong>. Параллельно изучаю основы финансово-банковского дела, английский и русский языки, чтобы привлекать больше учеников в Mars и повышать качество обучения.</p>
+      <p>Моя долгосрочная цель — открыть собственную IT-компанию и вести самостоятельный бизнес.</p>`
+    },
+    experience:{tag:"Опыт и образование", title:"Путь"},
+    skills:{tag:"Технические навыки", title:"С чем я работаю"},
+    projects:{tag:"Реальные проекты", title:"Реализованные проекты"},
+    growth:{tag:"Направление развития", title:"Над чем работаю сейчас"},
+    contact:{tag:"Контакты", title:"Связаться", phone:"Телефон"},
+    footer:{text:"© 2026 Кобилов Рахматилла. Все права защищены."},
+    timeline:[
+      {period:"2025 — сейчас", role:"Front-end ментор, тьютор", org:"Mars IT School",
+       points:["Обучаю студентов основам HTML, CSS, JavaScript и React","Провожу практическое наставничество на реальных проектах","Изучаю новые направления (финансы, языки) для роста числа учеников"]},
+      {period:"2024 — сейчас", role:"Студент 1 курса", org:"Университет точных и социальных наук",
+       points:["Совмещаю теоретические знания с практическим программированием"]}
+    ],
+    skillGroups:[
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue (основы)"]},
+      {title:"Backend", chips:["Node.js"]},
+      {title:"Другое", chips:["Разработка с AI","Менторство","Figma-to-code"]}
+    ],
+    projects_list:[
+      {name:"JAC Forklift Uzbekistan", role:"Front-end разработчик", link:"https://jacforklift.uz/",
+       desc:"Корпоративный сайт для официального выхода бренда JAC Forklift на рынок Узбекистана. Разработал полную frontend-часть, представляющую компанию и продукцию.",
+       chips:["HTML/CSS","JavaScript","Адаптивный дизайн"]},
+      {name:"Zuhr Star CRM", role:"Front-end разработчик", link:null,
+       desc:"CRM-система для учебного центра Zuhr Star — интерфейс для управления учениками, группами и посещаемостью.",
+       chips:["React","CRM","UI"]}
+    ],
+    growth_list:["Изучаю основы финансово-банковского дела","Изучаю английский язык","Изучаю русский язык","Цель: увеличить число и качество учеников Mars IT School"]
+  },
+  en: {
+    nav:{about:"About",experience:"Experience",skills:"Skills",projects:"Projects",contact:"Contact"},
+    hero:{
+      kicker:"Front-end Developer · Mentor",
+      role:"Front-end mentor and tutor at Mars IT School. Building real projects with React, Next.js, and Node.js.",
+      stat1:"programming since", stat2:"year of mentoring", stat3:"real shipped projects",
+      cta1:"View projects", cta2:"Get in touch"
+    },
+    about:{
+      tag:"About", title:"Short bio",
+      body:`<p><strong>Qobilov Rahmatilla</strong> is a front-end developer based in Tashkent, Uzbekistan. He's been programming since 2025 and has worked as a front-end mentor and tutor at <strong>Mars IT School</strong> ever since.</p>
+      <p>He's currently a first-year student at the <strong>University of Exact and Social Sciences</strong>. Alongside his main work, he's studying finance and banking fundamentals, English, and Russian to help bring more students to Mars and improve the quality of teaching.</p>
+      <p>His long-term goal is to start his own IT company and build an independent business.</p>`
+    },
+    experience:{tag:"Experience & Education", title:"Path"},
+    skills:{tag:"Technical skills", title:"What I work with"},
+    projects:{tag:"Real projects", title:"Shipped projects"},
+    growth:{tag:"Growth direction", title:"What I'm working on now"},
+    contact:{tag:"Contact", title:"Get in touch", phone:"Phone"},
+    footer:{text:"© 2026 Qobilov Rahmatilla. All rights reserved."},
+    timeline:[
+      {period:"2025 — present", role:"Front-end Mentor, Tutor", org:"Mars IT School",
+       points:["Teaching students the fundamentals of HTML, CSS, JavaScript, and React","Providing hands-on mentorship on real projects","Learning new skills (finance, languages) to help grow the student base"]},
+      {period:"2024 — present", role:"1st-year student", org:"University of Exact and Social Sciences",
+       points:["Combining theoretical knowledge with practical programming"]}
+    ],
+    skillGroups:[
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue (basics)"]},
+      {title:"Backend", chips:["Node.js"]},
+      {title:"Other", chips:["AI-assisted development","Mentoring","Figma-to-code"]}
+    ],
+    projects_list:[
+      {name:"JAC Forklift Uzbekistan", role:"Front-end Developer", link:"https://jacforklift.uz/",
+       desc:"Corporate site built for JAC Forklift's official launch into the Uzbekistan market. Developed the full frontend showcasing the company and its products.",
+       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+      {name:"Zuhr Star CRM", role:"Front-end Developer", link:null,
+       desc:"CRM system built for Zuhr Star learning center — an interface for managing students, groups, and attendance.",
+       chips:["React","CRM","UI"]}
+    ],
+    growth_list:["Studying finance and banking fundamentals","Learning English","Learning Russian","Goal: grow Mars IT School's student count and teaching quality"]
+  }
+};
+
+function setLang(lang){
+  const t = translations[lang];
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const path = el.getAttribute('data-i18n').split('.');
+    let val = t;
+    path.forEach(p=>val = val && val[p]);
+    if(val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const path = el.getAttribute('data-i18n-html').split('.');
+    let val = t;
+    path.forEach(p=>val = val && val[p]);
+    if(val) el.innerHTML = val;
+  });
+
+  document.title = lang === 'uz' ? "Rahmatilla Qobilov — Front-end Developer"
+    : lang === 'ru' ? "Рахматилла Кобилов — Front-end разработчик"
+    : "Rahmatilla Qobilov — Front-end Developer";
+
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = t.timeline.map(item=>`
+    <div class="tl-item">
+      <p class="period">${item.period}</p>
+      <h3>${item.role}</h3>
+      <p class="org">${item.org}</p>
+      <ul>${item.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+    </div>`).join('');
+
+  const sg = document.getElementById('skillGrid');
+  sg.innerHTML = t.skillGroups.map(g=>`
+    <div class="skill-group">
+      <p class="g-title">${g.title}</p>
+      <div class="chip-row">${g.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const pl = document.getElementById('projectList');
+  pl.innerHTML = t.projects_list.map(p=>`
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3>${p.name}</h3>
+          <p class="p-role">${p.role}</p>
+        </div>
+        ${p.link ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">${p.link.replace('https://','')}</a>` : ''}
+      </div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="chip-row">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    </div>`).join('');
+
+  const gl = document.getElementById('growthList');
+  gl.innerHTML = t.growth_list.map(g=>`<div class="growth-item">${g}</div>`).join('');
+
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=> setLang(btn.dataset.lang));
+});
+
+setLang('uz');
+</script>
+
+</body>
+</html>
