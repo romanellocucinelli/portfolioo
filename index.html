@@ -30,6 +30,7 @@
     font-family:'Inter',sans-serif;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   body::before{
     content:"";
@@ -60,8 +61,10 @@
   .mark{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;letter-spacing:.01em;}
   .mark span{color:var(--amber);}
   .nav-links{display:flex;gap:26px;list-style:none;}
-  .nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color .15s;}
+  .nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;position:relative;transition:color .15s;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--amber);transition:width .2s ease;}
   .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
   .lang-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
   .lang-switch button{
     background:transparent;border:none;color:var(--text-faint);
@@ -73,9 +76,25 @@
 
   @media (max-width:640px){.nav-links{display:none;}}
 
-  .hero{padding:96px 0 76px;border-bottom:1px solid var(--line);}
+  /* Hero */
+  .hero{padding:96px 0 76px;border-bottom:1px solid var(--line);position:relative;}
+  .hero::after{
+    content:"";position:absolute;top:-60px;left:10%;width:380px;height:380px;
+    background:radial-gradient(circle,rgba(230,161,61,.20),transparent 70%);
+    filter:blur(6px);pointer-events:none;z-index:-1;
+    animation:glow 7s ease-in-out infinite;
+  }
+  @keyframes glow{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
   .hero-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-  .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);flex-shrink:0;display:block;}
+  .avatar-link{display:inline-block;border-radius:50%;flex-shrink:0;transition:transform .25s ease;}
+  .avatar-link:hover{transform:scale(1.07) rotate(-2deg);}
+  .avatar{
+    width:84px;height:84px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--amber);display:block;
+    box-shadow:0 0 0 0 rgba(230,161,61,.45);
+    transition:box-shadow .3s ease;
+  }
+  .avatar-link:hover .avatar{box-shadow:0 0 26px 3px rgba(230,161,61,.4);}
   .hero .kicker{color:var(--amber);font-size:14px;font-weight:600;margin-bottom:0;display:flex;align-items:center;gap:10px;}
   .hero .kicker::before{content:"";width:24px;height:1px;background:var(--amber);display:inline-block;}
   .hero h1{font-size:clamp(36px,6vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.01em;max-width:14ch;margin-top:28px;}
@@ -84,22 +103,27 @@
   .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--amber-soft);}
   .stat span{font-size:13px;color:var(--text-faint);}
   .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;border-radius:var(--radius);text-decoration:none;transition:transform .15s,background .15s;}
+  .btn{display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;border-radius:var(--radius);text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;}
   .btn-primary{background:var(--amber);color:var(--navy-950);}
-  .btn-primary:hover{background:var(--amber-soft);}
+  .btn-primary:hover{background:var(--amber-soft);transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(230,161,61,.5);}
   .btn-ghost{border:1px solid var(--line);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--text-faint);}
+  .btn-ghost:hover{border-color:var(--text-faint);transform:translateY(-2px);}
 
   section{padding:72px 0;border-bottom:1px solid var(--line);}
   .section-head{margin-bottom:40px;}
   .section-head .tag{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;}
   .section-head h2{font-size:28px;font-weight:600;margin-top:8px;}
 
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
   .about-grid{display:grid;grid-template-columns:1fr;gap:28px;}
   .about-body{max-width:66ch;color:var(--text-muted);font-size:16px;}
   .about-body p + p{margin-top:16px;}
   .about-body strong{color:var(--text);font-weight:600;}
-  .about-photo{width:100%;max-width:320px;border-radius:var(--radius);border:1px solid var(--line);object-fit:cover;}
+  .about-photo{width:100%;max-width:320px;border-radius:var(--radius);border:1px solid var(--line);object-fit:cover;transition:transform .3s ease, border-color .3s ease;}
+  .about-photo:hover{transform:scale(1.015);border-color:var(--amber);}
 
   .timeline{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:36px;}
   .tl-item{position:relative;}
@@ -113,14 +137,13 @@
   .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;}
   .skill-group .g-title{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;margin-bottom:14px;}
   .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--text-muted);border-radius:var(--radius);}
+  .chip{border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--text-muted);border-radius:var(--radius);transition:border-color .15s,color .15s,transform .15s;}
+  .chip:hover{border-color:var(--amber-soft);color:var(--text);transform:translateY(-2px);}
   .chip.highlight{border-color:var(--amber);color:var(--amber-soft);}
 
-  .project{border:1px solid var(--line);padding:28px;border-radius:var(--radius);background:linear-gradient(180deg,var(--navy-900),transparent);}
+  .project{border:1px solid var(--line);padding:28px;border-radius:var(--radius);background:linear-gradient(180deg,var(--navy-900),transparent);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+  .project:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 16px 36px -14px rgba(230,161,61,.3);}
   .project + .project{margin-top:20px;}
-  .project-body{display:grid;grid-template-columns:200px 1fr;gap:24px;}
-  @media (max-width:640px){.project-body{grid-template-columns:1fr;}}
-  .project video{width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000;}
   .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
   .project h3{font-size:20px;font-weight:600;}
   .project .p-role{font-size:13px;color:var(--amber-soft);margin-top:4px;}
@@ -134,8 +157,8 @@
   .growth-item::before{content:"→";color:var(--amber);flex-shrink:0;}
 
   .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
-  .contact-card{border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s;}
-  .contact-card:hover{border-color:var(--amber);background:var(--navy-900);}
+  .contact-card{border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s,transform .2s;}
+  .contact-card:hover{border-color:var(--amber);background:var(--navy-900);transform:translateY(-3px);}
   .contact-card .c-label{font-size:12px;color:var(--text-faint);}
   .contact-card .c-value{font-size:15px;color:var(--text);font-weight:500;}
 
@@ -166,7 +189,9 @@
 
   <section class="hero" style="border-bottom:none;">
     <div class="hero-top">
-      <img class="avatar" src="assets/avatar.jpg" alt="Profil rasmi">
+      <a class="avatar-link" href="#contact" title="Bog'lanish">
+        <img class="avatar" src="assets/avatar.jpg" alt="Profil rasmi">
+      </a>
       <p class="kicker" data-i18n="hero.kicker">Front-end Developer</p>
     </div>
     <h1 data-i18n="hero.name">Qobilov Rahmatilla</h1>
@@ -174,7 +199,7 @@
     <div class="hero-stats">
       <div class="stat"><b>1.5</b><span data-i18n="hero.stat1">yil mentor tajribasi</span></div>
       <div class="stat"><b>5+</b><span data-i18n="hero.stat2">yopiq admin panel loyihasi</span></div>
-      <div class="stat"><b>2</b><span data-i18n="hero.stat3">AI-video loyihasi</span></div>
+      <div class="stat"><b>3</b><span data-i18n="hero.stat3">real ishlab chiqarilgan loyiha</span></div>
     </div>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">Loyihalarni ko'rish</a>
@@ -183,57 +208,65 @@
   </section>
 
   <section id="about">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="about.tag">Men haqimda</p>
       <h2 data-i18n="about.title">Qisqacha</h2>
     </div>
-    <div class="about-grid">
+    <div class="about-grid reveal">
       <div class="about-body" data-i18n-html="about.body"></div>
       <img class="about-photo" src="assets/work.jpg" alt="Ish jarayonida">
     </div>
   </section>
 
   <section id="experience">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="experience.tag">Tajriba va ta'lim</p>
       <h2 data-i18n="experience.title">Yo'l</h2>
     </div>
-    <div class="timeline" id="timeline"></div>
+    <div class="timeline reveal" id="timeline"></div>
   </section>
 
   <section id="skills">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="skills.tag">Texnik ko'nikmalar</p>
       <h2 data-i18n="skills.title">Nima bilan ishlayman</h2>
     </div>
-    <div class="skill-grid" id="skillGrid"></div>
+    <div class="skill-grid reveal" id="skillGrid"></div>
   </section>
 
   <section id="projects">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="projects.tag">Real loyihalar</p>
       <h2 data-i18n="projects.title">Ishlab chiqilgan loyihalar</h2>
     </div>
-    <div id="projectList"></div>
+    <div class="reveal" id="projectList"></div>
   </section>
 
   <section id="growth">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="growth.tag">Rivojlanish yo'nalishi</p>
       <h2 data-i18n="growth.title">Hozir nima ustida ishlayapman</h2>
     </div>
-    <div class="growth-list" id="growthList"></div>
+    <div class="growth-list reveal" id="growthList"></div>
   </section>
 
   <section id="contact" style="border-bottom:none;">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="tag" data-i18n="contact.tag">Aloqa</p>
       <h2 data-i18n="contact.title">Bog'lanish</h2>
     </div>
-    <div class="contact-grid">
+    <div class="contact-grid reveal">
       <a class="contact-card" href="mailto:roma1112224443@gmail.com">
         <span class="c-label">Email</span>
         <span class="c-value">roma1112224443@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+998998169087">
+        <span class="c-label" data-i18n="contact.phone">Telefon</span>
+        <span class="c-value">+998 99 816 90 87</span>
+      </a>
+      <a class="contact-card" href="https://t.me/wwosssss" target="_blank" rel="noopener">
+        <span class="c-label" data-i18n="contact.telegram">Telegram</span>
+        <span class="c-value">@wwosssss</span>
       </a>
       <a class="contact-card" href="https://github.com/romanellocucinelli" target="_blank" rel="noopener">
         <span class="c-label">GitHub</span>
@@ -254,46 +287,43 @@ const translations = {
       name:"Qobilov Rahmatilla",
       kicker:"Front-end Developer",
       role:"Mars IT School'da 1,5 yil front-end mentor sifatida ishlab, 5+ yopiq admin panel loyihasini ishlab chiqdim. Bundan tashqari, AI vositalari (Claude) yordamida video montaj va reklama roliklari ham yarataman.",
-      stat1:"yil mentor tajribasi", stat2:"yopiq admin panel loyihasi", stat3:"AI-video loyihasi",
+      stat1:"yil mentor tajribasi", stat2:"yopiq admin panel loyihasi", stat3:"real ishlab chiqarilgan loyiha",
       cta1:"Loyihalarni ko'rish", cta2:"Bog'lanish"
     },
     about:{
       tag:"Men haqimda", title:"Qisqacha",
       body:`<p><strong>Qobilov Rahmatilla</strong>man — front-end dasturchi. <strong>Mars IT School</strong>da <strong>1,5 yil</strong> front-end mentor va tutor sifatida ishlab, o'quvchilarga HTML, CSS, JavaScript va React asoslarini o'rgatdim hamda shu davrda <strong>5 tadan ortiq yopiq (buyurtmali) admin panel</strong> loyihalarini ishlab chiqdim.</p>
-      <p>Bundan tashqari, <strong>AI vositalari</strong> (jumladan Claude) yordamida video montaj va reklama roliklari yaratish bilan ham shug'ullanaman — xom materialdan tortib, rang korreksiya, dinamik o'tishlar, ovoz va musiqagacha to'liq ishlab chiqaman.</p>
+      <p>Bundan tashqari, <strong>AI vositalari</strong> (jumladan Claude) yordamida video montaj va reklama roliklari yaratish bilan ham shug'ullanaman.</p>
       <p>Qisqasi: asosiy yo'nalishim — <strong>frontend loyihalar va admin panellar</strong> qurish, shu bilan birga AI yordamida video montaj ham qilaman.</p>`
     },
     experience:{tag:"Tajriba va ta'lim", title:"Yo'l"},
     skills:{tag:"Texnik ko'nikmalar", title:"Nima bilan ishlayman"},
     projects:{tag:"Real loyihalar", title:"Ishlab chiqilgan loyihalar"},
     growth:{tag:"Rivojlanish yo'nalishi", title:"Hozir nima ustida ishlayapman"},
-    contact:{tag:"Aloqa", title:"Bog'lanish"},
+    contact:{tag:"Aloqa", title:"Bog'lanish", phone:"Telefon", telegram:"Telegram"},
     footer:{text:"© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan."},
     timeline:[
       {period:"1,5 yil", role:"Front-end Mentor, Tutor", org:"Mars IT School",
        points:["O'quvchilarga HTML, CSS, JavaScript va React asoslarini o'rgatdim","Real loyihalar ustida amaliy mentorlik qildim","Shu davrda 5 tadan ortiq yopiq (buyurtmali) admin panel loyihasini ishlab chiqdim"]},
       {period:"Qo'shimcha yo'nalish", role:"AI Engineer / Video Editor", org:"Mustaqil loyihalar",
-       points:["Frontend ish bilan bir qatorda, AI vositalari yordamida Instagram Reels reklama videolarini ham ishlab chiqaman (Karat, FF Safety)","Xom materialdan rang korreksiya, montaj, naratsiya, subtitr va ovozgacha — jarayonning har bosqichini o'zim bajaraman"]}
+       points:["Frontend ish bilan bir qatorda, AI vositalari yordamida reklama videolarini ham ishlab chiqaman","Xom materialdan tayyor mahsulotgacha jarayonning har bosqichini o'zim bajaraman"]}
     ],
     skillGroups:[
-      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue"]},
       {title:"Boshqa", chips:["Admin panel/CRM (5+ loyiha)","Node.js","Mentorlik","Figma-to-code"]},
       {title:"Video montaj", chips:["Rang korreksiya","Dinamik o'tishlar","Subtitr/titrlar","Vertikal (9:16) formatlash","Ovoz dizayni"]},
       {title:"AI bilan ishlash", chips:["AI Engineer","Claude","AI-asoslangan video yaratish","Avtomatlashtirish"]}
     ],
     projects_list:[
+      {name:"TezDetal.uz", role:"Front-end dasturchi", link:"https://tezdetal.uz/",
+       desc:"Toshkentdagi avtomobil ehtiyot qismlari uchun onlayn bozor. Sotuvchilar o'z mahsulotlarini joylashtiradigan, xaridorlar marka/model va OEM raqami bo'yicha qidiradigan platforma frontend qismini ishlab chiqdim.",
+       chips:["HTML/CSS","JavaScript","Marketplace","Responsive Design"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end dasturchi", link:"https://jacforklift.uz/",
        desc:"JAC Forklift brendining O'zbekiston bozoriga rasmiy chiqishi uchun korporativ sayt. Kompaniya va mahsulotlarini taqdim etuvchi to'liq frontend qismini ishlab chiqdim.",
        chips:["HTML/CSS","JavaScript","Responsive Design"]},
       {name:"Zuhr Star CRM va boshqa admin panellar", role:"Front-end dasturchi", link:null,
        desc:"Zuhr Star o'quv markazi uchun CRM tizimi va shunga o'xshash 5 tadan ortiq yopiq (buyurtmali) admin panel loyihalari — o'quvchilar, guruhlar va davomatni boshqarish uchun interfeyslar.",
-       chips:["React","CRM","Admin panel","UI"]},
-      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Mirzo Ulug'bek Pavilion savdo majmuasidagi Karat devor qog'ozlari do'koni uchun, AI vositalari yordamida ishlab chiqarilgan Instagram Reels reklama videosi — sinxron naratsiya, rang korreksiya va subtitr bilan.",
-       chips:["AI video","Reels","Naratsiya","Rang korreksiya"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"Maxsus kiyim va himoya vositalari do'koni uchun zamonaviy, energik Instagram Reels reklama videosi — dinamik o'tishlar va AI yordamida yaratilgan original musiqa bilan.",
-       chips:["AI video","Reels","Dinamik montaj","Original musiqa"]}
+       chips:["React","CRM","Admin panel","UI"]}
     ],
     growth_list:["Frontend va admin panel loyihalarini davom ettirish","AI yordamida video montaj yo'nalishini rivojlantirish","Ko'proq brend va do'konlar bilan ishlash"]
   },
@@ -303,46 +333,43 @@ const translations = {
       name:"Кобилов Рахматилла",
       kicker:"Front-end разработчик",
       role:"1,5 года работал front-end ментором в Mars IT School, реализовал 5+ закрытых admin-панелей. Помимо этого, с помощью ИИ-инструментов (Claude) делаю видеомонтаж и рекламные ролики.",
-      stat1:"года опыта менторства", stat2:"закрытых admin-панелей", stat3:"AI-видео проекта",
+      stat1:"года опыта менторства", stat2:"закрытых admin-панелей", stat3:"реализованных проекта",
       cta1:"Смотреть проекты", cta2:"Связаться"
     },
     about:{
       tag:"Обо мне", title:"Коротко",
       body:`<p>Я <strong>Кобилов Рахматилла</strong> — front-end разработчик. <strong>1,5 года</strong> работал front-end ментором и тьютором в <strong>Mars IT School</strong>, обучая студентов основам HTML, CSS, JavaScript и React, и за это время реализовал <strong>более 5 закрытых (заказных) admin-панелей</strong>.</p>
-      <p>Помимо этого, с помощью <strong>ИИ-инструментов</strong> (включая Claude) делаю видеомонтаж и рекламные ролики — от сырого материала до цветокоррекции, переходов, звука и музыки.</p>
+      <p>Помимо этого, с помощью <strong>ИИ-инструментов</strong> (включая Claude) делаю видеомонтаж и рекламные ролики.</p>
       <p>Коротко: основное направление — <strong>frontend-проекты и admin-панели</strong>, а параллельно делаю видеомонтаж с помощью ИИ.</p>`
     },
     experience:{tag:"Опыт и образование", title:"Путь"},
     skills:{tag:"Технические навыки", title:"С чем я работаю"},
     projects:{tag:"Реальные проекты", title:"Реализованные проекты"},
     growth:{tag:"Направление развития", title:"Над чем работаю сейчас"},
-    contact:{tag:"Контакты", title:"Связаться"},
+    contact:{tag:"Контакты", title:"Связаться", phone:"Телефон", telegram:"Telegram"},
     footer:{text:"© 2026 Кобилов Рахматилла. Все права защищены."},
     timeline:[
       {period:"1,5 года", role:"Front-end ментор, тьютор", org:"Mars IT School",
        points:["Обучал студентов основам HTML, CSS, JavaScript и React","Проводил практическое наставничество на реальных проектах","За это время реализовал более 5 закрытых (заказных) admin-панелей"]},
       {period:"Доп. направление", role:"AI Engineer / Video Editor", org:"Самостоятельные проекты",
-       points:["Параллельно с frontend-работой создаю рекламные Reels-видео с помощью ИИ-инструментов (Karat, FF Safety)","Сам прохожу весь путь: цветокоррекция, монтаж, озвучка, субтитры, звук"]}
+       points:["Параллельно с frontend-работой создаю рекламные видео с помощью ИИ-инструментов","Сам прохожу весь путь от сырого материала до готового продукта"]}
     ],
     skillGroups:[
-      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue"]},
       {title:"Другое", chips:["Admin-панели/CRM (5+ проектов)","Node.js","Менторство","Figma-to-code"]},
       {title:"Видеомонтаж", chips:["Цветокоррекция","Динамичные переходы","Субтитры/титры","Вертикальный формат (9:16)","Звуковой дизайн"]},
       {title:"Работа с ИИ", chips:["AI Engineer","Claude","Создание видео с ИИ","Автоматизация"]}
     ],
     projects_list:[
+      {name:"TezDetal.uz", role:"Front-end разработчик", link:"https://tezdetal.uz/",
+       desc:"Онлайн-маркетплейс автозапчастей в Ташкенте. Разработал frontend-часть платформы, где продавцы размещают товары, а покупатели ищут по марке/модели и OEM-номеру.",
+       chips:["HTML/CSS","JavaScript","Маркетплейс","Адаптивный дизайн"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end разработчик", link:"https://jacforklift.uz/",
        desc:"Корпоративный сайт для официального выхода бренда JAC Forklift на рынок Узбекистана. Разработал полную frontend-часть, представляющую компанию и продукцию.",
        chips:["HTML/CSS","JavaScript","Адаптивный дизайн"]},
       {name:"Zuhr Star CRM и другие admin-панели", role:"Front-end разработчик", link:null,
        desc:"CRM-система для учебного центра Zuhr Star и более 5 аналогичных закрытых (заказных) admin-панелей — интерфейсы для управления учениками, группами и посещаемостью.",
-       chips:["React","CRM","Admin-панель","UI"]},
-      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Рекламное видео для Instagram Reels для магазина обоев Karat в ТЦ Pavilion, созданное с помощью ИИ-инструментов — с синхронной озвучкой, цветокоррекцией и субтитрами.",
-       chips:["AI видео","Reels","Озвучка","Цветокоррекция"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"Современное, энергичное рекламное видео для Instagram Reels для магазина спецодежды и СИЗ — с динамичными переходами и оригинальной музыкой, созданной с помощью ИИ.",
-       chips:["AI видео","Reels","Динамичный монтаж","Оригинальная музыка"]}
+       chips:["React","CRM","Admin-панель","UI"]}
     ],
     growth_list:["Продолжение frontend и admin-панельных проектов","Развитие направления видеомонтажа с помощью ИИ","Работа с большим числом брендов и магазинов"]
   },
@@ -352,46 +379,43 @@ const translations = {
       name:"Qobilov Rahmatilla",
       kicker:"Front-end Developer",
       role:"Worked 1.5 years as a front-end mentor at Mars IT School and delivered 5+ closed admin-panel projects. Alongside that, I use AI tools (Claude) to produce video edits and ad videos.",
-      stat1:"years mentoring experience", stat2:"closed admin-panel projects", stat3:"AI-video projects",
+      stat1:"years mentoring experience", stat2:"closed admin-panel projects", stat3:"real shipped projects",
       cta1:"View projects", cta2:"Get in touch"
     },
     about:{
       tag:"About", title:"Short bio",
       body:`<p>I'm <strong>Qobilov Rahmatilla</strong> — a front-end developer. For <strong>1.5 years</strong> I worked as a front-end mentor and tutor at <strong>Mars IT School</strong>, teaching students HTML, CSS, JavaScript, and React, and during that time delivered <strong>5+ closed (client) admin-panel</strong> projects.</p>
-      <p>Alongside that, I also use <strong>AI tools</strong> (including Claude) to produce video edits and ad videos — handling everything from raw footage to color grading, transitions, sound, and music.</p>
+      <p>Alongside that, I also use <strong>AI tools</strong> (including Claude) to produce video edits and ad videos.</p>
       <p>In short: my main focus is <strong>frontend projects and admin panels</strong>, and alongside that I do AI-assisted video editing.</p>`
     },
     experience:{tag:"Experience & Education", title:"Path"},
     skills:{tag:"Technical skills", title:"What I work with"},
     projects:{tag:"Real projects", title:"Shipped projects"},
     growth:{tag:"Growth direction", title:"What I'm working on now"},
-    contact:{tag:"Contact", title:"Get in touch"},
+    contact:{tag:"Contact", title:"Get in touch", phone:"Phone", telegram:"Telegram"},
     footer:{text:"© 2026 Qobilov Rahmatilla. All rights reserved."},
     timeline:[
       {period:"1.5 years", role:"Front-end Mentor, Tutor", org:"Mars IT School",
        points:["Taught students the fundamentals of HTML, CSS, JavaScript, and React","Provided hands-on mentorship on real projects","Delivered 5+ closed (client) admin-panel projects during this time"]},
       {period:"Additional focus", role:"AI Engineer / Video Editor", org:"Independent projects",
-       points:["Alongside frontend work, produce Instagram Reels ad videos using AI tools (Karat, FF Safety)","Handle every stage myself: color grading, editing, narration, subtitles, sound"]}
+       points:["Alongside frontend work, produce ad videos using AI tools","Handle every stage myself, from raw footage to finished product"]}
     ],
     skillGroups:[
-      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js","Vue"]},
       {title:"Other", chips:["Admin panels/CRM (5+ projects)","Node.js","Mentoring","Figma-to-code"]},
       {title:"Video editing", chips:["Color grading","Dynamic transitions","Subtitles/captions","Vertical (9:16) formatting","Sound design"]},
       {title:"Working with AI", chips:["AI Engineer","Claude","AI-driven video creation","Automation"]}
     ],
     projects_list:[
+      {name:"TezDetal.uz", role:"Front-end Developer", link:"https://tezdetal.uz/",
+       desc:"An online auto-parts marketplace in Tashkent. Built the frontend for the platform where sellers list parts and buyers search by make/model and OEM number.",
+       chips:["HTML/CSS","JavaScript","Marketplace","Responsive Design"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end Developer", link:"https://jacforklift.uz/",
        desc:"Corporate site built for JAC Forklift's official launch into the Uzbekistan market. Developed the full frontend showcasing the company and its products.",
        chips:["HTML/CSS","JavaScript","Responsive Design"]},
       {name:"Zuhr Star CRM & other admin panels", role:"Front-end Developer", link:null,
        desc:"CRM system for the Zuhr Star learning center plus 5+ similar closed (client) admin-panel projects — interfaces for managing students, groups, and attendance.",
-       chips:["React","CRM","Admin panel","UI"]},
-      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Instagram Reels ad for the Karat wallpaper shop at Pavilion mall, produced with AI tools — with synced narration, color grading, and subtitles.",
-       chips:["AI video","Reels","Narration","Color grading"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"A modern, energetic Instagram Reels ad for a workwear & safety-equipment shop — dynamic transitions and an original AI-produced music track.",
-       chips:["AI video","Reels","Dynamic editing","Original music"]}
+       chips:["React","CRM","Admin panel","UI"]}
     ],
     growth_list:["Continuing frontend and admin-panel projects","Growing the AI-assisted video editing side","Working with more brands and shops"]
   }
@@ -444,13 +468,8 @@ function setLang(lang){
         </div>
         ${p.link ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">${p.link.replace('https://','')}</a>` : ''}
       </div>
-      <div class="project-body">
-        ${p.video ? `<video controls preload="metadata" poster="${p.poster||''}" src="${p.video}"></video>` : ''}
-        <div>
-          <p class="p-desc" style="margin-top:0;">${p.desc}</p>
-          <div class="chip-row">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
-        </div>
-      </div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="chip-row">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
     </div>`).join('');
 
   const gl = document.getElementById('growthList');
@@ -466,6 +485,13 @@ document.querySelectorAll('.lang-switch button').forEach(btn=>{
 });
 
 setLang('uz');
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 </body>
