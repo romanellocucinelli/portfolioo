@@ -85,20 +85,6 @@
     animation:glow 7s ease-in-out infinite;
   }
   @keyframes glow{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
-  .hero-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-  .avatar-link{display:inline-block;border-radius:50%;flex-shrink:0;transition:transform .25s ease;}
-  .avatar-link:hover{transform:scale(1.07) rotate(-2deg);}
-  .avatar{
-    width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 50%;
-    border:2px solid var(--amber);display:block;cursor:zoom-in;
-    box-shadow:0 0 0 0 rgba(230,161,61,.45);
-    transition:box-shadow .3s ease;
-  }
-  .avatar-link:hover .avatar{box-shadow:0 0 26px 3px rgba(230,161,61,.4);}
-
-  .lightbox{display:none;position:fixed;inset:0;background:rgba(5,10,18,.92);z-index:50;align-items:center;justify-content:center;cursor:zoom-out;padding:24px;}
-  .lightbox.open{display:flex;}
-  .lightbox img{max-width:90vw;max-height:88vh;border-radius:6px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.55);}
   .hero .kicker{color:var(--amber);font-size:14px;font-weight:600;margin-bottom:0;display:flex;align-items:center;gap:10px;}
   .hero .kicker::before{content:"";width:24px;height:1px;background:var(--amber);display:inline-block;}
   .hero h1{font-size:clamp(36px,6vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.01em;max-width:14ch;margin-top:28px;}
@@ -126,9 +112,6 @@
   .about-body{max-width:66ch;color:var(--text-muted);font-size:16px;}
   .about-body p + p{margin-top:16px;}
   .about-body strong{color:var(--text);font-weight:600;}
-  .about-photo{width:100%;max-width:320px;border-radius:var(--radius);border:1px solid var(--line);object-fit:cover;transition:transform .3s ease, border-color .3s ease;}
-  .about-photo:hover{transform:scale(1.015);border-color:var(--amber);}
-
   .timeline{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:36px;}
   .tl-item{position:relative;}
   .tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--navy-950);border:2px solid var(--amber);}
@@ -192,12 +175,7 @@
 <main class="wrap">
 
   <section class="hero" style="border-bottom:none;">
-    <div class="hero-top">
-      <a class="avatar-link" href="#contact" id="avatarTrigger" title="Kattalashtirish">
-        <img class="avatar" src="assets/avatar.jpg" alt="Profil rasmi">
-      </a>
-      <p class="kicker" data-i18n="hero.kicker">Front-end Developer</p>
-    </div>
+    <p class="kicker" data-i18n="hero.kicker">Front-end Developer</p>
     <h1 data-i18n="hero.name">Qobilov Rahmatilla</h1>
     <p class="role" data-i18n="hero.role">Mars IT School'da 1,5 yil front-end mentor sifatida ishlab, 5+ yopiq admin panel loyihasini ishlab chiqdim. Bundan tashqari, AI vositalari (Claude) yordamida video montaj va reklama roliklari ham yarataman.</p>
     <div class="hero-stats">
@@ -218,7 +196,6 @@
     </div>
     <div class="about-grid reveal">
       <div class="about-body" data-i18n-html="about.body"></div>
-      <img class="about-photo" src="assets/work.jpg" alt="Ish jarayonida">
     </div>
   </section>
 
@@ -281,10 +258,6 @@
 
 </main>
 
-<div class="lightbox" id="avatarLightbox">
-  <img src="assets/avatar.jpg" alt="Profil rasmi kattalashtirilgan">
-</div>
-
 <footer data-i18n="footer.text">© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan.</footer>
 
 <script>
@@ -325,10 +298,10 @@ const translations = {
     projects_list:[
       {name:"TezDetal.uz", role:"Front-end dasturchi", link:"https://tezdetal.uz/",
        desc:"Toshkentdagi avtomobil ehtiyot qismlari uchun onlayn bozor. Sotuvchilar o'z mahsulotlarini joylashtiradigan, xaridorlar marka/model va OEM raqami bo'yicha qidiradigan platforma frontend qismini ishlab chiqdim.",
-       chips:["HTML/CSS","JavaScript","Marketplace","Responsive Design"]},
+       chips:["Next.js","Node.js","Marketplace","Responsive Design"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end dasturchi", link:"https://jacforklift.uz/",
        desc:"JAC Forklift brendining O'zbekiston bozoriga rasmiy chiqishi uchun korporativ sayt. Kompaniya va mahsulotlarini taqdim etuvchi to'liq frontend qismini ishlab chiqdim.",
-       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+       chips:["Next.js","Node.js","Responsive Design"]},
       {name:"Zuhr Star CRM va boshqa admin panellar", role:"Front-end dasturchi", link:null,
        desc:"Zuhr Star o'quv markazi uchun CRM tizimi va shunga o'xshash 5 tadan ortiq yopiq (buyurtmali) admin panel loyihalari — o'quvchilar, guruhlar va davomatni boshqarish uchun interfeyslar.",
        chips:["React","CRM","Admin panel","UI"]}
@@ -371,10 +344,10 @@ const translations = {
     projects_list:[
       {name:"TezDetal.uz", role:"Front-end разработчик", link:"https://tezdetal.uz/",
        desc:"Онлайн-маркетплейс автозапчастей в Ташкенте. Разработал frontend-часть платформы, где продавцы размещают товары, а покупатели ищут по марке/модели и OEM-номеру.",
-       chips:["HTML/CSS","JavaScript","Маркетплейс","Адаптивный дизайн"]},
+       chips:["Next.js","Node.js","Маркетплейс","Адаптивный дизайн"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end разработчик", link:"https://jacforklift.uz/",
        desc:"Корпоративный сайт для официального выхода бренда JAC Forklift на рынок Узбекистана. Разработал полную frontend-часть, представляющую компанию и продукцию.",
-       chips:["HTML/CSS","JavaScript","Адаптивный дизайн"]},
+       chips:["Next.js","Node.js","Адаптивный дизайн"]},
       {name:"Zuhr Star CRM и другие admin-панели", role:"Front-end разработчик", link:null,
        desc:"CRM-система для учебного центра Zuhr Star и более 5 аналогичных закрытых (заказных) admin-панелей — интерфейсы для управления учениками, группами и посещаемостью.",
        chips:["React","CRM","Admin-панель","UI"]}
@@ -417,10 +390,10 @@ const translations = {
     projects_list:[
       {name:"TezDetal.uz", role:"Front-end Developer", link:"https://tezdetal.uz/",
        desc:"An online auto-parts marketplace in Tashkent. Built the frontend for the platform where sellers list parts and buyers search by make/model and OEM number.",
-       chips:["HTML/CSS","JavaScript","Marketplace","Responsive Design"]},
+       chips:["Next.js","Node.js","Marketplace","Responsive Design"]},
       {name:"JAC Forklift Uzbekistan", role:"Front-end Developer", link:"https://jacforklift.uz/",
        desc:"Corporate site built for JAC Forklift's official launch into the Uzbekistan market. Developed the full frontend showcasing the company and its products.",
-       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+       chips:["Next.js","Node.js","Responsive Design"]},
       {name:"Zuhr Star CRM & other admin panels", role:"Front-end Developer", link:null,
        desc:"CRM system for the Zuhr Star learning center plus 5+ similar closed (client) admin-panel projects — interfaces for managing students, groups, and attendance.",
        chips:["React","CRM","Admin panel","UI"]}
@@ -500,14 +473,6 @@ const io = new IntersectionObserver((entries)=>{
   });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-const avatarTrigger = document.getElementById('avatarTrigger');
-const avatarLightbox = document.getElementById('avatarLightbox');
-avatarTrigger.addEventListener('click', e=>{
-  e.preventDefault();
-  avatarLightbox.classList.add('open');
-});
-avatarLightbox.addEventListener('click', ()=> avatarLightbox.classList.remove('open'));
 </script>
 
 </body>
