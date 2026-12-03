@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Editor & SMM Mutaxassisi</title>
+<title>Rahmatilla Qobilov — AI Engineer & Video Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,7 +47,6 @@
   .wrap{max-width:920px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
   ::selection{background:var(--amber);color:var(--navy-950);}
 
-  /* Nav */
   header{
     position:sticky;top:0;z-index:20;
     background:rgba(11,21,36,.88);
@@ -58,16 +57,10 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:18px 28px;max-width:920px;margin:0 auto;
   }
-  .mark{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;
-    letter-spacing:.01em;
-  }
+  .mark{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;letter-spacing:.01em;}
   .mark span{color:var(--amber);}
   .nav-links{display:flex;gap:26px;list-style:none;}
-  .nav-links a{
-    font-size:14px;color:var(--text-muted);text-decoration:none;
-    transition:color .15s;
-  }
+  .nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color .15s;}
   .nav-links a:hover{color:var(--text);}
   .lang-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
   .lang-switch button{
@@ -77,46 +70,21 @@
     transition:background .15s,color .15s;
   }
   .lang-switch button.active{background:var(--amber);color:var(--navy-950);}
-  .nav-toggle{display:none;}
 
-  @media (max-width:640px){
-    .nav-links{display:none;}
-  }
+  @media (max-width:640px){.nav-links{display:none;}}
 
-  /* Hero */
   .hero{padding:96px 0 76px;border-bottom:1px solid var(--line);}
   .hero-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-  .avatar{
-    width:84px;height:84px;border-radius:50%;object-fit:cover;
-    border:2px solid var(--amber);flex-shrink:0;
-  }
-  .hero .kicker{
-    color:var(--amber);font-size:14px;font-weight:600;margin-bottom:18px;
-    display:flex;align-items:center;gap:10px;
-  }
-  .hero .kicker::before{
-    content:"";width:24px;height:1px;background:var(--amber);display:inline-block;
-  }
-  .hero h1{
-    font-size:clamp(36px,6vw,58px);
-    font-weight:600;line-height:1.08;letter-spacing:-.01em;
-    max-width:14ch;margin-top:28px;
-  }
-  .hero .role{
-    margin-top:20px;font-size:19px;color:var(--text-muted);max-width:56ch;
-  }
-  .hero-stats{
-    display:flex;gap:44px;margin-top:52px;flex-wrap:wrap;
-  }
-  .stat b{
-    display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--amber-soft);
-  }
+  .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);flex-shrink:0;}
+  .hero .kicker{color:var(--amber);font-size:14px;font-weight:600;margin-bottom:0;display:flex;align-items:center;gap:10px;}
+  .hero .kicker::before{content:"";width:24px;height:1px;background:var(--amber);display:inline-block;}
+  .hero h1{font-size:clamp(36px,6vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.01em;max-width:14ch;margin-top:28px;}
+  .hero .role{margin-top:20px;font-size:19px;color:var(--text-muted);max-width:58ch;}
+  .hero-stats{display:flex;gap:44px;margin-top:52px;flex-wrap:wrap;}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--amber-soft);}
   .stat span{font-size:13px;color:var(--text-faint);}
   .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{
-    display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;
-    border-radius:var(--radius);text-decoration:none;transition:transform .15s,background .15s;
-  }
+  .btn{display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;border-radius:var(--radius);text-decoration:none;transition:transform .15s,background .15s;}
   .btn-primary{background:var(--amber);color:var(--navy-950);}
   .btn-primary:hover{background:var(--amber-soft);}
   .btn-ghost{border:1px solid var(--line);color:var(--text);}
@@ -124,49 +92,31 @@
 
   section{padding:72px 0;border-bottom:1px solid var(--line);}
   .section-head{margin-bottom:40px;}
-  .section-head .tag{
-    font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;
-  }
+  .section-head .tag{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;}
   .section-head h2{font-size:28px;font-weight:600;margin-top:8px;}
 
-  /* About */
   .about-grid{display:grid;grid-template-columns:1fr;gap:28px;}
   .about-body{max-width:66ch;color:var(--text-muted);font-size:16px;}
   .about-body p + p{margin-top:16px;}
   .about-body strong{color:var(--text);font-weight:600;}
-  .about-photo{
-    width:100%;max-width:320px;border-radius:var(--radius);
-    border:1px solid var(--line);object-fit:cover;
-  }
+  .about-photo{width:100%;max-width:320px;border-radius:var(--radius);border:1px solid var(--line);object-fit:cover;}
 
-  /* Experience */
   .timeline{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:36px;}
   .tl-item{position:relative;}
-  .tl-item::before{
-    content:"";position:absolute;left:-33px;top:5px;width:9px;height:9px;
-    border-radius:50%;background:var(--navy-950);border:2px solid var(--amber);
-  }
+  .tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--navy-950);border:2px solid var(--amber);}
   .tl-item .period{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;}
   .tl-item h3{font-size:18px;font-weight:600;margin-top:4px;}
   .tl-item .org{font-size:14px;color:var(--teal);margin-top:2px;}
   .tl-item ul{margin-top:12px;padding-left:18px;color:var(--text-muted);font-size:15px;}
   .tl-item li + li{margin-top:6px;}
 
-  /* Skills */
   .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;}
   .skill-group .g-title{font-size:13px;color:var(--text-faint);font-family:'Space Grotesk',sans-serif;margin-bottom:14px;}
   .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{
-    border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--text-muted);
-    border-radius:var(--radius);
-  }
+  .chip{border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--text-muted);border-radius:var(--radius);}
   .chip.highlight{border-color:var(--amber);color:var(--amber-soft);}
 
-  /* Projects */
-  .project{
-    border:1px solid var(--line);padding:28px;border-radius:var(--radius);
-    background:linear-gradient(180deg,var(--navy-900),transparent);
-  }
+  .project{border:1px solid var(--line);padding:28px;border-radius:var(--radius);background:linear-gradient(180deg,var(--navy-900),transparent);}
   .project + .project{margin-top:20px;}
   .project-body{display:grid;grid-template-columns:200px 1fr;gap:24px;}
   @media (max-width:640px){.project-body{grid-template-columns:1fr;}}
@@ -174,26 +124,17 @@
   .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
   .project h3{font-size:20px;font-weight:600;}
   .project .p-role{font-size:13px;color:var(--amber-soft);margin-top:4px;}
-  .project a.p-link{
-    font-size:13px;color:var(--teal);text-decoration:none;border-bottom:1px solid transparent;
-    white-space:nowrap;
-  }
+  .project a.p-link{font-size:13px;color:var(--teal);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;}
   .project a.p-link:hover{border-color:var(--teal);}
   .project p.p-desc{margin-top:14px;color:var(--text-muted);font-size:15px;max-width:62ch;}
   .project .chip-row{margin-top:16px;}
 
-  /* Growth */
   .growth-list{display:flex;flex-direction:column;gap:14px;max-width:56ch;}
   .growth-item{display:flex;gap:14px;align-items:baseline;color:var(--text-muted);font-size:15px;}
   .growth-item::before{content:"→";color:var(--amber);flex-shrink:0;}
 
-  /* Contact */
   .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
-  .contact-card{
-    border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);
-    text-decoration:none;display:flex;flex-direction:column;gap:4px;
-    transition:border-color .15s,background .15s;
-  }
+  .contact-card{border:1px solid var(--line);padding:18px 20px;border-radius:var(--radius);text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s;}
   .contact-card:hover{border-color:var(--amber);background:var(--navy-900);}
   .contact-card .c-label{font-size:12px;color:var(--text-faint);}
   .contact-card .c-value{font-size:15px;color:var(--text);font-weight:500;}
@@ -205,7 +146,7 @@
 
 <header>
   <nav>
-    <div class="mark">Montajchi<span>.</span></div>
+    <div class="mark">Rahmatilla<span>.</span></div>
     <ul class="nav-links">
       <li><a href="#about" data-i18n="nav.about">Men haqimda</a></li>
       <li><a href="#experience" data-i18n="nav.experience">Tajriba</a></li>
@@ -226,14 +167,14 @@
   <section class="hero" style="border-bottom:none;">
     <div class="hero-top">
       <img class="avatar" src="assets/avatar.jpg" alt="Profil rasmi">
-      <p class="kicker" data-i18n="hero.kicker" style="margin-bottom:0;">Video Editor · SMM mutaxassisi</p>
+      <p class="kicker" data-i18n="hero.kicker">AI Engineer · Video Editor · Front-end</p>
     </div>
-    <h1 data-i18n="hero.name">Ismingiz Familiyangiz</h1>
-    <p class="role" data-i18n="hero.role">Reklama roliklari, Instagram Reels va ijtimoiy tarmoqlar uchun kontent yarataman — rang korreksiya, dinamik montaj, ovoz dizayni va sun'iy intellekt vositalaridan unumli foydalangan holda.</p>
+    <h1 data-i18n="hero.name">Qobilov Rahmatilla</h1>
+    <p class="role" data-i18n="hero.role">Loyihalar va admin panellar quraman, hozirda esa AI vositalari (Claude) yordamida video montaj va reklama roliklari yarataman. Mars IT School'da 1,5 yil front-end mentor sifatida ishlaganman.</p>
     <div class="hero-stats">
-      <div class="stat"><b>1.5+</b><span data-i18n="hero.stat1">yil montaj tajribasi</span></div>
-      <div class="stat"><b>2</b><span data-i18n="hero.stat2">real ishlab chiqarilgan loyiha</span></div>
-      <div class="stat"><b>AI</b><span data-i18n="hero.stat3">bilan tezkor ishlab chiqarish</span></div>
+      <div class="stat"><b>1.5</b><span data-i18n="hero.stat1">yil mentor tajribasi</span></div>
+      <div class="stat"><b>5+</b><span data-i18n="hero.stat2">yopiq admin panel loyihasi</span></div>
+      <div class="stat"><b>AI</b><span data-i18n="hero.stat3">bilan video va loyiha yaratish</span></div>
     </div>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">Loyihalarni ko'rish</a>
@@ -298,151 +239,161 @@
         <span class="c-label">GitHub</span>
         <span class="c-value">romanellocucinelli</span>
       </a>
-      <a class="contact-card" href="#" target="_blank" rel="noopener">
-        <span class="c-label" data-i18n="contact.telegram">Telegram</span>
-        <span class="c-value">@username (to'ldiring)</span>
-      </a>
-      <a class="contact-card" href="tel:">
-        <span class="c-label" data-i18n="contact.phone">Telefon</span>
-        <span class="c-value">+998 .. ... .. .. (to'ldiring)</span>
-      </a>
     </div>
   </section>
 
 </main>
 
-<footer data-i18n="footer.text">© 2026 Barcha huquqlar himoyalangan.</footer>
+<footer data-i18n="footer.text">© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan.</footer>
 
 <script>
 const translations = {
   uz: {
     nav:{about:"Men haqimda",experience:"Tajriba",skills:"Ko'nikmalar",projects:"Loyihalar",contact:"Aloqa"},
     hero:{
-      name:"Ismingiz Familiyangiz",
-      kicker:"Video Editor · SMM mutaxassisi",
-      role:"Reklama roliklari, Instagram Reels va ijtimoiy tarmoqlar uchun kontent yarataman — rang korreksiya, dinamik montaj, ovoz dizayni va sun'iy intellekt vositalaridan unumli foydalangan holda.",
-      stat1:"yil montaj tajribasi", stat2:"real ishlab chiqarilgan loyiha", stat3:"bilan tezkor ishlab chiqarish",
+      name:"Qobilov Rahmatilla",
+      kicker:"AI Engineer · Video Editor · Front-end",
+      role:"Loyihalar va admin panellar quraman, hozirda esa AI vositalari (Claude) yordamida video montaj va reklama roliklari yarataman. Mars IT School'da 1,5 yil front-end mentor sifatida ishlaganman.",
+      stat1:"yil mentor tajribasi", stat2:"yopiq admin panel loyihasi", stat3:"bilan video va loyiha yaratish",
       cta1:"Loyihalarni ko'rish", cta2:"Bog'lanish"
     },
     about:{
       tag:"Men haqimda", title:"Qisqacha",
-      body:`<p><strong>Video montajchi va SMM mutaxassisi</strong>man. Taxminan <strong>1.5 yildan</strong> beri reklama roliklari, brend videolari va ijtimoiy tarmoqlar uchun kontent ustida ishlayman.</p>
-      <p>Yaqinda mustaqil (frilanser) sifatida ishlashni boshladim — endi to'g'ridan-to'g'ri mijozlar bilan ishlab, do'kon va brendlar uchun Instagram Reels formatidagi reklama videolarini boshidan oxirigacha o'zim yig'aman: xomashyo video tanlovidan tortib, rang korreksiya, dinamik o'tishlar, ovoz va musiqagacha.</p>
-      <p>Ishimda zamonaviy <strong>sun'iy intellekt vositalaridan</strong> (jumladan Claude) faol foydalanaman — bu montajni tezlashtiradi va natijani sifatliroq qiladi.</p>`
+      body:`<p><strong>Qobilov Rahmatilla</strong>man. <strong>Mars IT School</strong>da <strong>1,5 yil</strong> front-end mentor va tutor sifatida ishlab, o'quvchilarga HTML, CSS, JavaScript va React asoslarini o'rgatdim hamda shu davrda <strong>5 tadan ortiq yopiq (buyurtmali) admin panel</strong> loyihalarini qo'limdan chiqardim.</p>
+      <p>Hozirgi kunda yo'nalishimni kengaytirib, <strong>AI vositalari</strong> (jumladan Claude) yordamida video montaj va reklama roliklari yaratish bilan shug'ullanyapman — xom materialdan tortib, rang korreksiya, dinamik o'tishlar, ovoz va musiqagacha to'liq ishlab chiqaman.</p>
+      <p>Qisqasi: loyiha quraman, admin panel yig'aman va endi AI yordamida video ishlab chiqaraman — qo'limdan nima kelishini doim kengaytirib boraman.</p>`
     },
     experience:{tag:"Tajriba va ta'lim", title:"Yo'l"},
     skills:{tag:"Texnik ko'nikmalar", title:"Nima bilan ishlayman"},
     projects:{tag:"Real loyihalar", title:"Ishlab chiqilgan loyihalar"},
     growth:{tag:"Rivojlanish yo'nalishi", title:"Hozir nima ustida ishlayapman"},
-    contact:{tag:"Aloqa", title:"Bog'lanish", phone:"Telefon", telegram:"Telegram"},
-    footer:{text:"© 2026 Barcha huquqlar himoyalangan."},
+    contact:{tag:"Aloqa", title:"Bog'lanish"},
+    footer:{text:"© 2026 Qobilov Rahmatilla. Barcha huquqlar himoyalangan."},
     timeline:[
-      {period:"2026 — hozir", role:"Frilanser Video Editor / SMM mutaxassisi", org:"Mustaqil",
-       points:["Pavilion savdo majmuasidagi do'konlar (Karat, FF Safety) uchun Instagram Reels reklama videolarini to'liq ishlab chiqdim","Xom video materialdan boshlab, rang korreksiya, montaj, subtitr va ovoz bilan tayyor mahsulotgacha yetkazdim","AI vositalaridan (Claude) foydalanib ish jarayonini tezlashtiraman"]},
-      {period:"~1.5 yil", role:"Video montaj / SMM", org:"Turli loyihalar",
-       points:["Ijtimoiy tarmoqlar uchun qisqa formatdagi video kontent yaratish tajribasi"]}
+      {period:"2026 — hozir", role:"AI Engineer / Video Editor", org:"Mustaqil",
+       points:["Pavilion savdo majmuasidagi do'konlar (Karat, FF Safety) uchun Instagram Reels reklama videolarini AI vositalari yordamida to'liq ishlab chiqdim","Xom materialdan rang korreksiya, montaj, naratsiya, subtitr va ovozgacha — jarayonning har bosqichini o'zim bajaraman","Claude kabi AI vositalaridan foydalanib ishlab chiqarish tezligini bir necha barobar oshiraman"]},
+      {period:"1,5 yil", role:"Front-end Mentor, Tutor", org:"Mars IT School",
+       points:["O'quvchilarga HTML, CSS, JavaScript va React asoslarini o'rgatdim","Real loyihalar ustida amaliy mentorlik qildim","Shu davrda 5 tadan ortiq yopiq (buyurtmali) admin panel loyihasini ishlab chiqdim"]}
     ],
     skillGroups:[
-      {title:"Video montaj", chips:["Rang korreksiya","Dinamik o'tishlar","Subtitr/titrlar","Vertikal (9:16) formatlash"]},
-      {title:"Audio", chips:["Ovoz dizayni","Fon musiqa","Ovozni tozalash/mastering"]},
-      {title:"SMM", chips:["Instagram Reels strategiyasi","Kontent rejalashtirish","Brend uchun vizual uslub"]},
-      {title:"AI bilan ishlash", chips:["AI Engineer","Claude","AI-asoslangan avtomatlashtirish"]}
+      {title:"AI bilan ishlash", chips:["AI Engineer","Claude","AI-asoslangan video yaratish","Avtomatlashtirish"]},
+      {title:"Video montaj", chips:["Rang korreksiya","Dinamik o'tishlar","Subtitr/titrlar","Vertikal (9:16) formatlash","Ovoz dizayni"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Boshqa", chips:["Admin panel/CRM (5+ loyiha)","Node.js","Mentorlik","Figma-to-code"]}
     ],
     projects_list:[
-      {name:"Karat — Pavilion, A212", role:"Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Mirzo Ulug'bek Pavilion savdo majmuasidagi Karat devor qog'ozlari do'koni uchun Instagram Reels reklama videosi. Xom materialdan premium montaj, rang korreksiya, sinxron naratsiya va subtitr bilan tayyor mahsulotgacha.",
-       chips:["Reels","Naratsiya","Rang korreksiya","Subtitr"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"Maxsus kiyim va himoya vositalari do'koni uchun zamonaviy, energik Instagram Reels reklama videosi — dinamik o'tishlar va original musiqa bilan.",
-       chips:["Reels","Dinamik montaj","Original musiqa"]}
+      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
+       desc:"Mirzo Ulug'bek Pavilion savdo majmuasidagi Karat devor qog'ozlari do'koni uchun, AI vositalari yordamida ishlab chiqarilgan Instagram Reels reklama videosi — sinxron naratsiya, rang korreksiya va subtitr bilan.",
+       chips:["AI video", "Reels","Naratsiya","Rang korreksiya"]},
+      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
+       desc:"Maxsus kiyim va himoya vositalari do'koni uchun zamonaviy, energik Instagram Reels reklama videosi — dinamik o'tishlar va AI yordamida yaratilgan original musiqa bilan.",
+       chips:["AI video","Reels","Dinamik montaj","Original musiqa"]},
+      {name:"JAC Forklift Uzbekistan", role:"Front-end dasturchi", link:"https://jacforklift.uz/",
+       desc:"JAC Forklift brendining O'zbekiston bozoriga rasmiy chiqishi uchun korporativ sayt. Kompaniya va mahsulotlarini taqdim etuvchi to'liq frontend qismini ishlab chiqdim.",
+       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+      {name:"Zuhr Star CRM va boshqa admin panellar", role:"Front-end dasturchi", link:null,
+       desc:"Zuhr Star o'quv markazi uchun CRM tizimi va shunga o'xshash 5 tadan ortiq yopiq (buyurtmali) admin panel loyihalari — o'quvchilar, guruhlar va davomatni boshqarish uchun interfeyslar.",
+       chips:["React","CRM","Admin panel","UI"]}
     ],
-    growth_list:["AI yordamida montajni yanada avtomatlashtirish","Ko'proq brend va do'konlar bilan ishlash","Rang korreksiya va motion graphics'ni chuqurroq o'rganish"]
+    growth_list:["AI yordamida video montaj va loyiha ishlab chiqarishni yanada avtomatlashtirish","Ko'proq brend va do'konlar bilan ishlash","Yangi admin panel/CRM loyihalari qabul qilish"]
   },
   ru: {
     nav:{about:"Обо мне",experience:"Опыт",skills:"Навыки",projects:"Проекты",contact:"Контакты"},
     hero:{
-      name:"Имя Фамилия",
-      kicker:"Видеомонтажёр · SMM-специалист",
-      role:"Создаю рекламные ролики, Instagram Reels и контент для соцсетей — с цветокоррекцией, динамичным монтажом, звуковым дизайном и эффективным использованием ИИ-инструментов.",
-      stat1:"года опыта монтажа", stat2:"реализованных проекта", stat3:"для быстрой разработки",
+      name:"Кобилов Рахматилла",
+      kicker:"AI Engineer · Видеомонтажёр · Front-end",
+      role:"Создаю проекты и админ-панели, а сейчас с помощью ИИ-инструментов (Claude) делаю видеомонтаж и рекламные ролики. 1,5 года работал front-end ментором в Mars IT School.",
+      stat1:"года опыта менторства", stat2:"закрытых admin-панелей", stat3:"для видео и проектов",
       cta1:"Смотреть проекты", cta2:"Связаться"
     },
     about:{
       tag:"Обо мне", title:"Коротко",
-      body:`<p>Я <strong>видеомонтажёр и SMM-специалист</strong>. Уже около <strong>1.5 лет</strong> работаю над рекламными роликами, брендовыми видео и контентом для соцсетей.</p>
-      <p>Недавно начал работать как <strong>фрилансер</strong> — теперь напрямую с клиентами собираю рекламные видео в формате Instagram Reels для магазинов и брендов от и до: от подбора исходников до цветокоррекции, переходов, звука и музыки.</p>
-      <p>В работе активно использую современные <strong>инструменты ИИ</strong> (включая Claude) — это ускоряет монтаж и повышает качество результата.</p>`
+      body:`<p>Я <strong>Кобилов Рахматилла</strong>. <strong>1,5 года</strong> работал front-end ментором и тьютором в <strong>Mars IT School</strong>, обучая студентов основам HTML, CSS, JavaScript и React, и за это время реализовал <strong>более 5 закрытых (заказных) admin-панелей</strong>.</p>
+      <p>Сейчас расширяю направление и с помощью <strong>ИИ-инструментов</strong> (включая Claude) создаю видеомонтаж и рекламные ролики — от сырого материала до цветокоррекции, переходов, звука и музыки.</p>
+      <p>Коротко: строю проекты, собираю admin-панели и теперь делаю видео с помощью ИИ — постоянно расширяю то, что умею.</p>`
     },
     experience:{tag:"Опыт и образование", title:"Путь"},
     skills:{tag:"Технические навыки", title:"С чем я работаю"},
     projects:{tag:"Реальные проекты", title:"Реализованные проекты"},
     growth:{tag:"Направление развития", title:"Над чем работаю сейчас"},
-    contact:{tag:"Контакты", title:"Связаться", phone:"Телефон", telegram:"Telegram"},
-    footer:{text:"© 2026 Все права защищены."},
+    contact:{tag:"Контакты", title:"Связаться"},
+    footer:{text:"© 2026 Кобилов Рахматилла. Все права защищены."},
     timeline:[
-      {period:"2026 — сейчас", role:"Фрилансер Video Editor / SMM", org:"Самостоятельно",
-       points:["Полностью сделал рекламные Reels-видео для магазинов Pavilion (Karat, FF Safety)","Прошёл путь от сырого материала до готового продукта: цветокоррекция, монтаж, субтитры, звук","Использую инструменты ИИ (Claude) для ускорения процесса"]},
-      {period:"~1.5 года", role:"Видеомонтаж / SMM", org:"Разные проекты",
-       points:["Опыт создания короткого видеоконтента для соцсетей"]}
+      {period:"2026 — сейчас", role:"AI Engineer / Video Editor", org:"Самостоятельно",
+       points:["Полностью создал рекламные Reels-видео для магазинов Pavilion (Karat, FF Safety) с помощью ИИ-инструментов","Сам прохожу весь путь: цветокоррекция, монтаж, озвучка, субтитры, звук","Использую Claude и другие ИИ-инструменты для многократного ускорения производства"]},
+      {period:"1,5 года", role:"Front-end ментор, тьютор", org:"Mars IT School",
+       points:["Обучал студентов основам HTML, CSS, JavaScript и React","Проводил практическое наставничество на реальных проектах","За это время реализовал более 5 закрытых (заказных) admin-панелей"]}
     ],
     skillGroups:[
-      {title:"Видеомонтаж", chips:["Цветокоррекция","Динамичные переходы","Субтитры/титры","Вертикальный формат (9:16)"]},
-      {title:"Аудио", chips:["Звуковой дизайн","Фоновая музыка","Очистка/мастеринг звука"]},
-      {title:"SMM", chips:["Стратегия Instagram Reels","Контент-планирование","Визуальный стиль бренда"]},
-      {title:"Работа с ИИ", chips:["AI Engineer","Claude","Автоматизация на основе ИИ"]}
+      {title:"Работа с ИИ", chips:["AI Engineer","Claude","Создание видео с ИИ","Автоматизация"]},
+      {title:"Видеомонтаж", chips:["Цветокоррекция","Динамичные переходы","Субтитры/титры","Вертикальный формат (9:16)","Звуковой дизайн"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Другое", chips:["Admin-панели/CRM (5+ проектов)","Node.js","Менторство","Figma-to-code"]}
     ],
     projects_list:[
-      {name:"Karat — Pavilion, A212", role:"Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Рекламное видео для Instagram Reels для магазина обоев Karat в ТЦ Pavilion (Мирзо Улугбек). От сырого материала до готового продукта — премиальный монтаж, цветокоррекция, синхронная озвучка и субтитры.",
-       chips:["Reels","Озвучка","Цветокоррекция","Субтитры"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"Современное, энергичное рекламное видео для Instagram Reels для магазина спецодежды и СИЗ — с динамичными переходами и оригинальной музыкой.",
-       chips:["Reels","Динамичный монтаж","Оригинальная музыка"]}
+      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
+       desc:"Рекламное видео для Instagram Reels для магазина обоев Karat в ТЦ Pavilion, созданное с помощью ИИ-инструментов — с синхронной озвучкой, цветокоррекцией и субтитрами.",
+       chips:["AI видео","Reels","Озвучка","Цветокоррекция"]},
+      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
+       desc:"Современное, энергичное рекламное видео для Instagram Reels для магазина спецодежды и СИЗ — с динамичными переходами и оригинальной музыкой, созданной с помощью ИИ.",
+       chips:["AI видео","Reels","Динамичный монтаж","Оригинальная музыка"]},
+      {name:"JAC Forklift Uzbekistan", role:"Front-end разработчик", link:"https://jacforklift.uz/",
+       desc:"Корпоративный сайт для официального выхода бренда JAC Forklift на рынок Узбекистана. Разработал полную frontend-часть, представляющую компанию и продукцию.",
+       chips:["HTML/CSS","JavaScript","Адаптивный дизайн"]},
+      {name:"Zuhr Star CRM и другие admin-панели", role:"Front-end разработчик", link:null,
+       desc:"CRM-система для учебного центра Zuhr Star и более 5 аналогичных закрытых (заказных) admin-панелей — интерфейсы для управления учениками, группами и посещаемостью.",
+       chips:["React","CRM","Admin-панель","UI"]}
     ],
-    growth_list:["Дальнейшая автоматизация монтажа с помощью ИИ","Работа с большим числом брендов и магазинов","Углублённое изучение цветокоррекции и motion graphics"]
+    growth_list:["Дальнейшая автоматизация видеомонтажа и разработки с помощью ИИ","Работа с большим числом брендов и магазинов","Приём новых проектов admin-панелей/CRM"]
   },
   en: {
     nav:{about:"About",experience:"Experience",skills:"Skills",projects:"Projects",contact:"Contact"},
     hero:{
-      name:"Your Name",
-      kicker:"Video Editor · SMM Specialist",
-      role:"I create ad videos, Instagram Reels, and social media content — with color grading, dynamic editing, sound design, and efficient use of AI tools.",
-      stat1:"years editing experience", stat2:"real shipped projects", stat3:"for fast production",
+      name:"Qobilov Rahmatilla",
+      kicker:"AI Engineer · Video Editor · Front-end",
+      role:"I build projects and admin panels, and now use AI tools (Claude) to produce video edits and ad videos. I worked for 1.5 years as a front-end mentor at Mars IT School.",
+      stat1:"years mentoring experience", stat2:"closed admin-panel projects", stat3:"for video & project creation",
       cta1:"View projects", cta2:"Get in touch"
     },
     about:{
       tag:"About", title:"Short bio",
-      body:`<p>I'm a <strong>video editor and SMM specialist</strong>. For about <strong>1.5 years</strong> I've been working on ad videos, brand content, and social media material.</p>
-      <p>I recently started working <strong>independently (freelance)</strong> — now working directly with clients to produce Instagram Reels ads for shops and brands end-to-end: from picking the best raw footage to color grading, transitions, sound, and music.</p>
-      <p>I actively use modern <strong>AI tools</strong> (including Claude) in my workflow — it speeds up editing and improves the final result.</p>`
+      body:`<p>I'm <strong>Qobilov Rahmatilla</strong>. For <strong>1.5 years</strong> I worked as a front-end mentor and tutor at <strong>Mars IT School</strong>, teaching students HTML, CSS, JavaScript, and React, and during that time delivered <strong>5+ closed (client) admin-panel</strong> projects.</p>
+      <p>I'm now expanding into using <strong>AI tools</strong> (including Claude) to produce video edits and ad videos — handling everything from raw footage to color grading, transitions, sound, and music.</p>
+      <p>In short: I build projects, ship admin panels, and now produce video with AI — always expanding what I'm capable of.</p>`
     },
     experience:{tag:"Experience & Education", title:"Path"},
     skills:{tag:"Technical skills", title:"What I work with"},
     projects:{tag:"Real projects", title:"Shipped projects"},
     growth:{tag:"Growth direction", title:"What I'm working on now"},
-    contact:{tag:"Contact", title:"Get in touch", phone:"Phone", telegram:"Telegram"},
-    footer:{text:"© 2026 All rights reserved."},
+    contact:{tag:"Contact", title:"Get in touch"},
+    footer:{text:"© 2026 Qobilov Rahmatilla. All rights reserved."},
     timeline:[
-      {period:"2026 — present", role:"Freelance Video Editor / SMM", org:"Independent",
-       points:["Produced full Reels ad videos for Pavilion mall shops (Karat, FF Safety)","Took each project from raw footage to finished product: color grading, editing, subtitles, sound","Use AI tools (Claude) to speed up the production process"]},
-      {period:"~1.5 years", role:"Video Editing / SMM", org:"Various projects",
-       points:["Experience creating short-form video content for social media"]}
+      {period:"2026 — present", role:"AI Engineer / Video Editor", org:"Independent",
+       points:["Produced full Reels ad videos for Pavilion mall shops (Karat, FF Safety) using AI tools","Handle every stage myself: color grading, editing, narration, subtitles, sound","Use Claude and other AI tools to multiply production speed"]},
+      {period:"1.5 years", role:"Front-end Mentor, Tutor", org:"Mars IT School",
+       points:["Taught students the fundamentals of HTML, CSS, JavaScript, and React","Provided hands-on mentorship on real projects","Delivered 5+ closed (client) admin-panel projects during this time"]}
     ],
     skillGroups:[
-      {title:"Video editing", chips:["Color grading","Dynamic transitions","Subtitles/captions","Vertical (9:16) formatting"]},
-      {title:"Audio", chips:["Sound design","Background music","Audio cleanup/mastering"]},
-      {title:"SMM", chips:["Instagram Reels strategy","Content planning","Brand visual style"]},
-      {title:"Working with AI", chips:["AI Engineer","Claude","AI-driven automation"]}
+      {title:"Working with AI", chips:["AI Engineer","Claude","AI-driven video creation","Automation"]},
+      {title:"Video editing", chips:["Color grading","Dynamic transitions","Subtitles/captions","Vertical (9:16) formatting","Sound design"]},
+      {title:"Frontend", chips:["HTML5","CSS3","Tailwind CSS","JavaScript","React","Next.js"]},
+      {title:"Other", chips:["Admin panels/CRM (5+ projects)","Node.js","Mentoring","Figma-to-code"]}
     ],
     projects_list:[
-      {name:"Karat — Pavilion, A212", role:"Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
-       desc:"Instagram Reels ad for the Karat wallpaper shop at Pavilion mall (Mirzo Ulugbek). Taken from raw footage to a finished product — premium editing, color grading, synced narration, and subtitles.",
-       chips:["Reels","Narration","Color grading","Subtitles"]},
-      {name:"FF Safety — Pavilion, A231/A232", role:"Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
-       desc:"A modern, energetic Instagram Reels ad for a workwear & safety-equipment shop — dynamic transitions and an original music track.",
-       chips:["Reels","Dynamic editing","Original music"]}
+      {name:"Karat — Pavilion, A212", role:"AI Engineer / Video Editor", video:"videos/karat.mp4", poster:"assets/karat-poster.jpg",
+       desc:"Instagram Reels ad for the Karat wallpaper shop at Pavilion mall, produced with AI tools — with synced narration, color grading, and subtitles.",
+       chips:["AI video","Reels","Narration","Color grading"]},
+      {name:"FF Safety — Pavilion, A231/A232", role:"AI Engineer / Video Editor", video:"videos/ffsafety.mp4", poster:"assets/ffsafety-poster.jpg",
+       desc:"A modern, energetic Instagram Reels ad for a workwear & safety-equipment shop — dynamic transitions and an original AI-produced music track.",
+       chips:["AI video","Reels","Dynamic editing","Original music"]},
+      {name:"JAC Forklift Uzbekistan", role:"Front-end Developer", link:"https://jacforklift.uz/",
+       desc:"Corporate site built for JAC Forklift's official launch into the Uzbekistan market. Developed the full frontend showcasing the company and its products.",
+       chips:["HTML/CSS","JavaScript","Responsive Design"]},
+      {name:"Zuhr Star CRM & other admin panels", role:"Front-end Developer", link:null,
+       desc:"CRM system for the Zuhr Star learning center plus 5+ similar closed (client) admin-panel projects — interfaces for managing students, groups, and attendance.",
+       chips:["React","CRM","Admin panel","UI"]}
     ],
-    growth_list:["Further automating editing with AI","Working with more brands and shops","Going deeper into color grading and motion graphics"]
+    growth_list:["Further automating video editing & project delivery with AI","Working with more brands and shops","Taking on new admin-panel/CRM projects"]
   }
 };
 
@@ -463,9 +414,9 @@ function setLang(lang){
     if(val) el.innerHTML = val;
   });
 
-  document.title = lang === 'uz' ? "Video Editor & SMM Mutaxassisi"
-    : lang === 'ru' ? "Видеомонтажёр и SMM-специалист"
-    : "Video Editor & SMM Specialist";
+  document.title = lang === 'uz' ? "Rahmatilla Qobilov — AI Engineer & Video Editor"
+    : lang === 'ru' ? "Рахматилла Кобилов — AI Engineer & Видеомонтажёр"
+    : "Rahmatilla Qobilov — AI Engineer & Video Editor";
 
   const tl = document.getElementById('timeline');
   tl.innerHTML = t.timeline.map(item=>`
@@ -480,7 +431,7 @@ function setLang(lang){
   sg.innerHTML = t.skillGroups.map(g=>`
     <div class="skill-group">
       <p class="g-title">${g.title}</p>
-      <div class="chip-row">${g.chips.map(c=>`<span class="chip${g.title.toLowerCase().includes('ai')||g.title.toLowerCase().includes('иск')?' highlight':''}">${c}</span>`).join('')}</div>
+      <div class="chip-row">${g.chips.map(c=>`<span class="chip${/ai|иск/i.test(g.title)?' highlight':''}">${c}</span>`).join('')}</div>
     </div>`).join('');
 
   const pl = document.getElementById('projectList');
